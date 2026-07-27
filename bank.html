@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Bank Staff Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Bank Staff <span class="admin-badge">ADMIN</span></h1>
+      <p>Welcome, Bank Officer</p>
+    </div>
+    <div class="content">
+      <div class="balance-box">
+        <div class="label">Staff Account Balance</div>
+        <div class="amount" id="bank-balance">$0.00</div>
+      </div>
+
+      <div class="limit-box ok">
+        Deposit & Withdraw: <strong>Unlimited</strong>
+      </div>
+
+      <div id="bank-msg" class="message"></div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('accounts')">Accounts</button>
+        <button class="tab" onclick="showTab('create')">Open</button>
+        <button class="tab" onclick="showTab('deposit')">Deposit</button>
+        <button class="tab" onclick="showTab('withdraw')">Withdraw</button>
+        <button class="tab" onclick="showTab('password')">Password</button>
+      </div>
+
+      <div id="tab-accounts">
+        <div class="accounts-list" id="all-accounts"></div>
+      </div>
+
+      <div id="tab-create" class="hidden">
+        <div class="form-group">
+          <label>Customer Full Name</label>
+          <input type="text" id="new-name" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>New Account Number</label>
+          <input type="text" id="new-acc" placeholder="Account number">
+        </div>
+        <div class="form-group">
+          <label>Set Password</label>
+          <input type="password" id="new-pass" placeholder="Password for customer">
+        </div>
+        <div class="form-group">
+          <label>Your Staff Password</label>
+          <input type="password" id="new-staff" placeholder="Confirm with your password">
+        </div>
+        <button class="btn-info" onclick="createAccount()">Open Account</button>
+      </div>
+
+      <div id="tab-deposit" class="hidden">
+        <div class="form-group">
+          <label>Customer Account Number</label>
+          <input type="text" id="dep-acc" placeholder="Account number">
+        </div>
+        <div class="form-group">
+          <label>Amount</label>
+          <input type="number" id="dep-amt" placeholder="Any amount" min="1">
+        </div>
+        <div class="form-group">
+          <label>Your Staff Password</label>
+          <input type="password" id="dep-pass" placeholder="Your password">
+        </div>
+        <button class="btn-success" onclick="deposit()">Deposit Money</button>
+      </div>
+
+      <div id="tab-withdraw" class="hidden">
+        <div class="form-group">
+          <label>Customer Account Number</label>
+          <input type="text" id="wd-acc" placeholder="Account number">
+        </div>
+        <div class="form-group">
+          <label>Amount</label>
+          <input type="number" id="wd-amt" placeholder="Any amount" min="1">
+        </div>
+        <div class="form-group">
+          <label>Your Staff Password</label>
+          <input type="password" id="wd-pass" placeholder="Your password">
+        </div>
+        <button class="btn-danger" onclick="withdraw()">Withdraw Money</button>
+      </div>
+
+      <div id="tab-password" class="hidden">
+        <div class="form-group">
+          <label>Customer Account Number</label>
+          <input type="text" id="pw-acc" placeholder="Account number">
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" id="pw-new" placeholder="New password">
+        </div>
+        <div class="form-group">
+          <label>Your Staff Password</label>
+          <input type="password" id="pw-staff" placeholder="Your password">
+        </div>
+        <button class="btn-warning" onclick="changePass()">Change Password</button>
+      </div>
+
+      <div class="section-title">Activity Log</div>
+      <div class="history-list" id="bank-history"></div>
+
+      <div class="sync-box">
+        <h4>Transfer Data (Mobile ↔ PC)</h4>
+        <button class="btn-export" onclick="exportData()">Export Data</button>
+        <label class="btn-import" style="display:block; text-align:center; padding:13px; cursor:pointer;">
+          Import Data
+          <input type="file" accept=".json" onchange="importData(event)" style="display:none;">
+        </label>
+      </div>
+
+      <button class="btn-secondary" onclick="logout()" style="margin-top:16px;">Logout</button>
+      <button class="btn-reset" onclick="resetSystem()">Reset All Data</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>updateBank();</script>
+</body>
+</html>
